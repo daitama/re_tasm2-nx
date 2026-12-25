@@ -1,0 +1,32 @@
+# renut-ultimate (game-code idea 72, tools/indirect_no_cache.py): the polymorphic indirect call sites of a PC
+# census (indirect_city.txt; at least 100000 calls, the busiest target under 0.5 of them): tools/indirect_calls.py writes them
+# without the one-entry site cache. <function> <site>  # calls, busiest target's share
+82A2B110 0  # 36344351 calls, 49.0 %
+82144A60 0  # 25195573 calls, 9.9 %
+82361BA0 2  # 15107994 calls, 46.3 %
+829C2688 0  # 14466924 calls, 0.3 %
+829C2388 1  # 7823550 calls, 0.0 %
+823DE760 6  # 6991564 calls, 33.5 %
+823DE760 4  # 6507620 calls, 33.8 %
+82678850 4  # 3350029 calls, 27.5 %
+823DE760 5  # 3227705 calls, 31.7 %
+829C21F8 0  # 1664822 calls, 2.1 %
+829B61B0 1  # 1545220 calls, 50.0 %
+829B61B0 0  # 1545220 calls, 50.0 %
+823DE760 8  # 1327388 calls, 40.4 %
+8213BC50 0  # 1317852 calls, 19.6 %
+8231B488 0  # 1022559 calls, 8.2 %
+82130878 0  # 732605 calls, 0.0 %
+823DE760 3  # 576240 calls, 42.3 %
+823DE760 2  # 576240 calls, 42.3 %
+823DE760 1  # 576240 calls, 42.3 %
+823A47E8 2  # 464118 calls, 33.3 %
+8267CC58 3  # 442085 calls, 24.6 %
+8299EB38 1  # 215714 calls, 49.8 %
+8299EB38 0  # 215714 calls, 49.8 %
+8267BED8 1  # 202136 calls, 24.3 %
+82716760 0  # 139111 calls, 29.1 %
+82678850 3  # 137108 calls, 21.5 %
+82716760 1  # 135028 calls, 13.7 %
+8267CC58 1  # 122220 calls, 22.0 %
+8267C030 1  # 118956 calls, 20.7 %

@@ -1,0 +1,154 @@
+# tasm2-nx: TASM1's Renut hooks in The Amazing Spider-Man 2 (tools/tasm2_apply_hooks.py reads this).
+# <TASM1 address> <TASM2 address> <same|ltcg|gone> | <evidence>
+# State tables: render 0x82B58910 (101 records), sampler 0x82B58DD0 (20). The device layout is TASM1's.
+827DCD98 82156380 same | CBlocker_Check: 0.96 alike, polled by BlockOnFence; the arguments the handler reads are TASM1's
+827DD1A0 - gone | SetRingBufferParameters: not linked
+827DD908 82156780 hand | CreateDevice: (BehaviorFlags r3, present parameters r4, device out r5); li 24704 (0x6080) as TASM1
+827DE630 82148FE8 same | render state table record 14, and word-for-word
+827DE660 82149018 same | render state table record 13, and word-for-word
+827DE690 82149048 same | render state table record 24, and word-for-word
+827DE740 82149080 same | render state table record 15, and word-for-word
+827DE7D0 82149110 same | render state table record 20, and word-for-word
+827DE860 821491A0 same | render state table record 18, and word-for-word
+827DE8F0 82149230 same | render state table record 19, and word-for-word
+827DE980 821492C0 same | render state table record 23, and word-for-word
+827DE9F0 82149330 same | render state table record 21, and word-for-word
+827DEA60 821493A0 same | render state table record 22, and word-for-word
+827DEAD0 82149410 same | render state table record 16, and word-for-word
+827DEB68 821494A8 same | render state table record 25
+827DEBC8 82149508 same | render state table record 26, and word-for-word
+827DEBF8 82149538 same | render state table record 17
+827DECF8 82149640 same | render state table record 98, and word-for-word
+827DED30 82149678 same | render state table record 99
+827DEDA0 821496F0 same | render state table record 100, and word-for-word
+827DEDD0 82149720 same | render state table record 10, and word-for-word
+827DEE10 82149760 same | render state table record 12, and word-for-word
+827DEE40 82149790 same | render state table record 11, and word-for-word
+827DEE78 821497C8 same | render state table record 27, and word-for-word
+827DEEB8 82149808 same | render state table record 28, and word-for-word
+827DEEF0 82149840 same | render state table record 32, and word-for-word
+827DEF20 82149870 same | render state table record 29, and word-for-word
+827DEF58 821498A8 same | render state table record 30, and word-for-word
+827DEF90 821498E0 same | render state table record 31, and word-for-word
+827DEFC0 82149910 same | render state table record 39, and word-for-word
+827DEFF0 82149940 same | render state table record 36, and word-for-word
+827DF028 82149978 same | render state table record 37, and word-for-word
+827DF060 821499B0 same | render state table record 38, and word-for-word
+827DF090 821499E0 same | render state table record 33, and word-for-word
+827DF0B0 82149A00 same | render state table record 34, and word-for-word
+827DF0D0 82149A20 same | render state table record 35, and word-for-word
+827DF0F0 82149A40 same | render state table record 40, and word-for-word
+827DF110 82149A60 same | render state table record 41, and word-for-word
+827DF130 82149A80 same | render state table record 42, and word-for-word
+827DF150 82149AA0 same | render state table record 43, and word-for-word
+827DF1B0 82149B10 same | render state table record 51
+827DF278 82149BD8 same | render state table record 52, and word-for-word
+827DF320 82149C80 same | render state table record 48, and word-for-word
+827DF350 82149CB0 same | render state table record 49, and word-for-word
+827DF370 82149CD0 same | render state table record 53, and word-for-word
+827DF3B0 82149D10 same | render state table record 54, and word-for-word
+827DF3F0 82149D50 same | render state table record 55, and word-for-word
+827DF430 82149D90 same | render state table record 56, and word-for-word
+827DF470 82149DD0 same | render state table record 46, and word-for-word
+827DF480 82149DE0 same | render state table record 44
+827DF4D8 82149E40 same | render state table record 45
+827DF528 82149E98 same | render state table record 47
+827DF5F8 82149EF0 same | render state table record 60, and word-for-word
+827DF618 82149F10 same | render state table record 61, and word-for-word
+827DF640 82149F38 same | render state table record 62, and word-for-word
+827DF668 82149F60 same | render state table record 63, and word-for-word
+827DF690 82149F88 same | render state table record 64, and word-for-word
+827DF6B8 82149FB0 same | render state table record 65, and word-for-word
+827DF6E0 82149FD8 same | render state table record 66, and word-for-word
+827DF708 8214A000 same | render state table record 67, and word-for-word
+827DF728 8214A020 same | render state table record 68, and word-for-word
+827DF748 8214A040 same | render state table record 69, and word-for-word
+827DF770 8214A068 same | render state table record 70, and word-for-word
+827DF798 8214A090 same | render state table record 71, and word-for-word
+827DF7C0 8214A0B8 same | render state table record 72, and word-for-word
+827DF7E8 8214A0E0 same | render state table record 73, and word-for-word
+827DF810 8214A108 same | render state table record 74, and word-for-word
+827DF838 8214A130 same | render state table record 75, and word-for-word
+827DF958 8214A250 same | render state table record 76, and word-for-word
+827DFA88 8214A2A0 same | render state table record 77, and word-for-word
+827DFB20 8214A338 same | render state table record 78, and word-for-word
+827DFBB8 8214A3D0 same | render state table record 79, and word-for-word
+827DFC50 8214A468 same | render state table record 80, and word-for-word
+827DFCE8 8214A500 same | render state table record 58, and word-for-word
+827DFD20 8214A538 same | render state table record 59, and word-for-word
+827DFD58 8214A570 same | render state table record 57, and word-for-word
+827DFD90 8214A5A8 same | render state table record 81, and word-for-word
+827DFDC8 8214A5E0 same | render state table record 82, and word-for-word
+827DFDF8 8214A610 same | render state table record 83, and word-for-word
+827DFE20 8214A638 same | render state table record 84, and word-for-word
+827DFE50 8214A668 same | render state table record 85, and word-for-word
+827DFE78 8214A690 same | render state table record 86, and word-for-word
+827DFEA8 8214A6C0 same | render state table record 87, and word-for-word
+827DFED8 8214A6F0 same | render state table record 88, and word-for-word
+827DFF00 8214A718 same | render state table record 89, and word-for-word
+827DFF30 8214A748 same | render state table record 96, and word-for-word
+827DFF60 8214A778 same | render state table record 97, and word-for-word
+827DFFC8 8214A7E0 same | render state table record 90, and word-for-word
+827DFFF8 8214A810 same | render state table record 91, and word-for-word
+827E0028 8214A840 same | render state table record 92, and word-for-word
+827E0058 8214A870 same | render state table record 93, and word-for-word
+827E0078 8214A890 same | render state table record 94, and word-for-word
+827E0088 8214A8A0 same | render state table record 95, and word-for-word
+827E00A8 8214A8C0 same | sampler state table record 5, and word-for-word
+827E01A8 8214A9C0 same | sampler state table record 11, and word-for-word
+827E0250 8214AA68 same | sampler state table record 4, and word-for-word
+827E0350 8214AB68 same | sampler state table record 10, and word-for-word
+827E03F0 8214AC08 same | sampler state table record 6, and word-for-word
+827E0448 8214AC60 same | sampler state table record 12, and word-for-word
+827E04F0 8214AD08 same | sampler state table record 9, and word-for-word
+827E0568 8214AD80 same | sampler state table record 15
+827E0610 8214AE28 same | sampler state table record 7
+827E06B0 8214AED0 same | sampler state table record 8, and word-for-word
+827E0730 8214AF50 same | sampler state table record 13, and word-for-word
+827E07B0 8214AFD0 same | sampler state table record 3, and word-for-word
+827E0820 8214B040 same | sampler state table record 0
+827E0870 8214B090 same | sampler state table record 1
+827E08C0 8214B0E0 same | sampler state table record 2
+827E0910 8214B130 same | sampler state table record 14, and word-for-word
+827E0968 8214B188 same | sampler state table record 16, and word-for-word
+827E09C0 8214B1E0 same | sampler state table record 17, and word-for-word
+827E0A18 8214B238 same | sampler state table record 18, and word-for-word
+827E0A70 8214B290 same | sampler state table record 19, and word-for-word
+827E0C58 8214B468 same | unique word-for-word match, 72 words
+827E0E00 8214B588 same | unique word-for-word match, 36 words
+827E0FD8 8214BC80 hand | SetGammaRamp: (device, ramp r4): the flags argument is gone; helper 821948F8
+827E10C0 8214BD50 hand | SetPWLGamma: (device, ramp r4); helper 82194990 (0x98 after the other's, as in TASM1)
+827E1768 82149AF8 same | render state table record 50, and word-for-word
+827E5158 8215E0B0 same | unique word-for-word match, 99 words
+827E68F8 8214D078 same | DestroyResource: called only by D3DResource_Release 8214D918; the arguments the handler reads are TASM1's
+827E8370 82148168 same | ClearF: 0.99 alike, 416 words; the arguments the handler reads are TASM1's
+827E9E00 8215AB98 same | D3D_SynchronizeToPresentationInterval: 0.99 alike; the arguments the handler reads are TASM1's
+827EA2C0 8215B8E0 hand | Swap: the only VdSwap / VdPersistDisplay caller; the arguments the handler reads are TASM1's
+827EB138 - gone | EndVertices: inlined (Ring +48 = VerticesRingEnd +13844)
+827EB148 - gone | EndIndexedVertices: inlined
+827EB170 8214BE20 same | unique word-for-word match, 303 words
+827EB630 - gone | DrawVerticesUP: inlined in the game's 82145360 (BeginVertices 8214BE20, memcpy, Ring = +13844)
+827EB678 8214C2E0 hand | BeginIndexedVertices: 0.87 alike, one caller 829D4108
+827EBBB8 - gone | DrawIndexedVerticesUP: inlined in 829D4108
+827EBC58 8214C7E8 hand | DrawVertices: 0.99 alike, 261 words; the arguments the handler reads are TASM1's
+827EC070 8214CC00 same | unique word-for-word match, 285 words
+827EEE98 82146660 hand | Resolve: no public wrapper; this is TASM1's inner 827EDD40 (device, flags, rect, r6.., ClearZ f1) with two constant-zero arguments gone
+827EF700 8214E818 same | unique word-for-word match, 140 words
+827EFA90 8214FB30 same | BlockOnFence: (device, fence, type r5, no-kick r6: TASM1 r7); callers test for fence 0
+827EFE10 8214EA48 same | AllocateInlineData: (device, dwords, alignment) as TASM1; two allocators inlined
+827F0D88 8214F600 same | KickOffSegment: 0.99 alike, called by KickOff; the arguments the handler reads are TASM1's
+827F1110 8214FA30 same | KickOff: (device), returns Ring +48; BlockOnFence's null test moved into it
+827F12B8 82150028 same | unique word-for-word match, 36 words
+827F13B8 8214E450 same | unique word-for-word match, 30 words
+827F1FC8 - gone | query batch reset: inlined in the batch's constructor 8215A4B0 and its user 82B1E7A8, whose wait on -275 is inlined too: hooked there instead (device.cpp)
+827F3DF8 - gone | IDirect3DQuery9::Issue: not linked (no -275 marker outside the query batch)
+827F40A8 - gone | IDirect3DQuery9::GetData: not linked
+8293B020 - gone | FVFToVertexDeclaration: not found
+8293DAB8 82190C40 same | unique word-for-word match, 54 words
+8293DB90 82190D18 same | unique word-for-word match, 54 words
+8293DFC8 82190DF0 same | unique word-for-word match, 14 words
+8293E000 82190F18 same | unique word-for-word match, 111 words
+8293E208 821912C0 same | unique word-for-word match, 115 words
+8293E428 - gone | SetVertexDeclaration: inlined in 38 places (stw +12240, dirty bit oris 8 at +16)
+8293E570 - gone | CreateVertexDeclaration: inlined in the game's 821452A8 (elements r4, 12*n+56, init 82191490)
+829410E0 821910D8 same | unique word-for-word match, 62 words

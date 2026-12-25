@@ -1,0 +1,4 @@
+# tasm-nx: the localized native copies (tools/localize_native.py --list). Katamari's 119 entries removed
+# (2026-11-29): empty until this game's own PC / Ryujinx / console profiles (porting prompt step 6).
+# A line is "<address> [options] <what>".
+82192B50 Direct3D state flush, dirty register words (hand-written native n_821FBC70, the library's; 2026-12-22)

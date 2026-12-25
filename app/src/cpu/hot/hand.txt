@@ -1,0 +1,6 @@
+# tasm-nx: guest functions with a HAND-WRITTEN native (banjo_hand_natives.h). Katamari's 38 removed (2026-11-29).
+# Only from a console profile past the guide's gate (optimising-functions.md, "The hand track").
+#
+#   <address or generated name> [id=<namespace suffix>] [exact=<registers>]
+# tasm2-nx (2026-12-22): from tools/natives_find.py; memcpy and memset are src/cpu/tasm_memops.cpp here.
+sub_82192B50 id=821FBC70 exact=r1,r3   # Direct3D state flush, dirty register words (banjo_hand_state_flush)

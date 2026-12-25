@@ -1,0 +1,25 @@
+# tasm2-nx: named functions and function boundaries of The Amazing Spider-Man 2, each with its evidence.
+[functions]
+# First codegen (2026-12-09): 55 "Unresolved conditional branch", all in one template's chain of leaf functions. Each part is
+# `lwz r11,0(r3); cmplwi cr6,r11,N; bne; lwz r11,4(r3); stw <name>,0(r11)` seven times, then a tail `b` to the next part; it
+# sits after the blr of a .pdata function and is reached only by that `b` (first from sub_82214748's end, 0x8221480C).
+"0x822148E8" = { end = 0x822149B0 }
+"0x82214A88" = { end = 0x82214B50 }
+"0x82214C28" = { end = 0x82214CF0 }
+"0x82214DC8" = { end = 0x82214E90 }
+"0x82214F68" = { end = 0x82215030 }
+"0x82215108" = { end = 0x822151D0 }
+"0x822152A8" = { end = 0x82215370 }
+"0x82215448" = { end = 0x82215524 }
+
+# The register diet (2026-12-09, docs/tasm2-notes.md): functions that use a callee-saved register of their caller's, which as
+# a C++ local would be lost. share_registers: they use the caller's registers (docs/codegen-crash-fixes.md section 3).
+#   tools/read_before_write.py --noreturn=823E13A0 on code generated with the diet (14 functions; the others are setjmp,
+#   the generator's setjmp captures in its 7 callers, `xor r30,r30,r30` twice, a `subfe` of a register from itself and an
+#   uninitialised vector, none of which needs its caller's value):
+"0x82B24C34" = { share_registers = true }  # a split-off piece of one instruction, `lwz r21,19552(r18)`: reads r18
+"0x828EE3C8" = { share_registers = true }  # reads r30 (addi r6,r30,-4) on the path that skipped its write (empty list)
+#   tools/clobber_audit.py on code generated without it (574 functions, 537 of them EH funclets `addi r31,r12,N`), then a
+#   look at what each caller reads after the call: two hand a register back.
+"0x823EEE54" = { share_registers = true }  # writes r25, which sub_823EEC18 tests after the call
+"0x823EEBB0" = { share_registers = true }  # writes r29, which sub_823EEAE8 tests after the call
