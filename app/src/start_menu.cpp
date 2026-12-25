@@ -824,39 +824,68 @@ void StartMenuDialog::OnDraw(ImGuiIO& io) {
       guide_bottom = DrawGuide(look, dl, s, true);
 
     // re_tasm-nx (2026-12-22, the user: "penempatan dua QR tidak sesuai dengan design papan E, fontnya juga ... BOLD dan
-    // uppercase ... Github Source dan Support the Dev"): board E's two cards at the bottom left (left 40, bottom 76, 16
-    // apart; 12 px round a 92 px code, the text 14 px right of it), white and yellow (tools/make_qr.py writes the codes).
-    // Not under a guide that reaches down to them.
-    if (const float top = 528.0f * s; guide_bottom <= top - 8.0f * s) {
-      // The board's three lines of text: the title on two of them (20 px), the link (11 px), 4 px apart.
+    // uppercase ... Github Source dan Support the Dev"): board E's two cards, white and yellow, a 92 px code with 12 px
+    // round it (tools/make_qr.py writes the codes). re_tasm2-nx (2026-12-25, the user: they hid Spider-Man's face, "Pakai
+    // posisi A"): over the key art one on each side of his head (column 306, lines 512 to 648), the text under the code.
+    // With no key art, or a guide that reaches down to them, board E's row at the bottom left (16 px apart, the text right
+    // of the code); neither under a guide.
+    {
       const struct { const QrCode& qr; const char* title[2]; const char* link; ImU32 card, ink; } cards[] = {
           {kQrSource, {"GITHUB", "SOURCE"}, "daitama/re_tasm2-nx", white, Rgba(0x43, 0x50, 0x6e)},
           {kQrSupport, {"SUPPORT", "THE DEV"}, "dnds.carrd.co", yellow, Rgba(0x3b, 0x34, 0x12)}};
-      const float box = 92.0f * s, ts = 20.0f * s, ls = 11.0f * s, gap = 4.0f * s;
-      float x = 40.0f * s;
-      for (const auto& c : cards) {
-        const float tw = std::max({SpacedWidth(font, ts, c.title[0], 0.04f) + 1.4f * s,
-                                   SpacedWidth(font, ts, c.title[1], 0.04f) + 1.4f * s,
-                                   small_font->CalcTextSizeA(ls, FLT_MAX, 0.0f, c.link).x});
-        const float cw = 12.0f * s + box + 14.0f * s + tw + 16.0f * s, ch = box + 24.0f * s;
-        dl->AddRectFilled({x, top}, {x + cw, top + ch}, c.card, 8.0f * s);
-        const ImVec2 q(x + 12.0f * s, top + 12.0f * s);
+      const float box = 92.0f * s, pad = 12.0f * s, ls = 11.0f * s, bottom = 644.0f * s;
+      const auto code = [&](const QrCode& qr, ImVec2 q) {
         dl->AddRectFilled(q, {q.x + box, q.y + box}, white, 6.0f * s);
         // Whole pixels a module, all the same size (a phone reads it off the screen), centred in the box.
-        const float mod = std::max(1.0f, std::floor(88.0f * s / float(c.qr.size)));
-        const float ox = std::floor(q.x + (box - mod * c.qr.size) * 0.5f), oy = std::floor(q.y + (box - mod * c.qr.size) * 0.5f);
-        for (int r = 0; r < c.qr.size; ++r)
-          for (int k = 0; k < c.qr.size; ++k)
-            if ((c.qr.rows[r] >> k) & 1)
+        const float mod = std::max(1.0f, std::floor(88.0f * s / float(qr.size)));
+        const float ox = std::floor(q.x + (box - mod * qr.size) * 0.5f), oy = std::floor(q.y + (box - mod * qr.size) * 0.5f);
+        for (int r = 0; r < qr.size; ++r)
+          for (int k = 0; k < qr.size; ++k)
+            if ((qr.rows[r] >> k) & 1)
               dl->AddRectFilled({ox + k * mod, oy + r * mod}, {ox + (k + 1) * mod, oy + (r + 1) * mod},
                                 Rgba(0x11, 0x11, 0x11));
-        const float tx = q.x + box + 14.0f * s, ty = top + (ch - 2.0f * (ts + gap) - ls) * 0.5f;
-        // Bold: the menu's font (the console's own) has one weight, so its strokes are drawn three times, 0.7 px apart.
-        for (int line = 0; line < 2; ++line)
-          for (int b = 0; b < 3; ++b)
-            SpacedText(dl, font, ts, {tx + b * 0.7f * s, ty + line * (ts + gap)}, navy, c.title[line], 0.04f);
-        dl->AddText(small_font, ls, {tx, ty + 2.0f * (ts + gap)}, c.ink, c.link);
-        x += cw + 16.0f * s;
+      };
+      // Bold: the menu's font (the console's own) has one weight, so its strokes are drawn three times, 0.7 px apart (at
+      // 20 px; less in a smaller size).
+      const auto bold = [&](ImVec2 at0, float size, const char* text) {
+        for (int b = 0; b < 3; ++b)
+          SpacedText(dl, font, size, {at0.x + b * 0.035f * size, at0.y}, navy, text, 0.04f);
+      };
+      const auto bold_width = [&](float size, const char* text) { return SpacedWidth(font, size, text, 0.04f) + 0.07f * size; };
+      const auto link_width = [&](const char* link) { return small_font->CalcTextSizeA(ls, FLT_MAX, 0.0f, link).x; };
+      const float sides_ts = 13.0f * s, sides_top = bottom - (pad + box + 7.0f * s + sides_ts + 4.0f * s + ls + 9.0f * s);
+      const float row_top = bottom - (box + 2.0f * pad);
+      if (files_.Ready() && art_ && fill_ && guide_bottom <= sides_top - 8.0f * s) {
+        std::string titles[2];
+        float cw = box + 2.0f * pad;  // both as wide as the wider one
+        for (int i = 0; i < 2; ++i) {
+          titles[i] = std::string(cards[i].title[0]) + " " + cards[i].title[1];
+          cw = std::max({cw, bold_width(sides_ts, titles[i].c_str()) + 18.0f * s, link_width(cards[i].link) + 18.0f * s});
+        }
+        for (int i = 0; i < 2; ++i) {
+          const float x = i == 0 ? 40.0f * s : 2.0f * 306.0f * s - 40.0f * s - cw, mid = x + cw * 0.5f;
+          dl->AddRectFilled({x, sides_top}, {x + cw, bottom}, cards[i].card, 8.0f * s);
+          code(cards[i].qr, {mid - box * 0.5f, sides_top + pad});
+          const float ty = sides_top + pad + box + 7.0f * s;
+          bold({mid - bold_width(sides_ts, titles[i].c_str()) * 0.5f, ty}, sides_ts, titles[i].c_str());
+          dl->AddText(small_font, ls, {mid - link_width(cards[i].link) * 0.5f, ty + sides_ts + 4.0f * s}, cards[i].ink,
+                      cards[i].link);
+        }
+      } else if (guide_bottom <= row_top - 8.0f * s) {
+        // The board's three lines of text: the title on two of them (20 px), the link (11 px), 4 px apart.
+        const float ts = 20.0f * s, gap = 4.0f * s, ch = bottom - row_top;
+        float x = 40.0f * s;
+        for (const auto& c : cards) {
+          const float tw = std::max({bold_width(ts, c.title[0]), bold_width(ts, c.title[1]), link_width(c.link)});
+          const float cw = pad + box + 14.0f * s + tw + 16.0f * s;
+          dl->AddRectFilled({x, row_top}, {x + cw, bottom}, c.card, 8.0f * s);
+          code(c.qr, {x + pad, row_top + pad});
+          const float tx = x + pad + box + 14.0f * s, ty = row_top + (ch - 2.0f * (ts + gap) - ls) * 0.5f;
+          for (int line = 0; line < 2; ++line)
+            bold({tx, ty + line * (ts + gap)}, ts, c.title[line]);
+          dl->AddText(small_font, ls, {tx, ty + 2.0f * (ts + gap)}, c.ink, c.link);
+          x += cw + 16.0f * s;
+        }
       }
     }
   }
