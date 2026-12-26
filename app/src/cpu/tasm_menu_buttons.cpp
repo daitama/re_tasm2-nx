@@ -147,6 +147,11 @@ bool SwapOn() {
 }  // namespace
 
 REX_EXTERN(__imp__sub_8246F918);
+// tasm2-nx (2026-12-26, the user's clean install: "B Select, A Back" while A selected): the game keeps the menus' button
+// texts made ahead, 100 of them (sub_826BE070, its InputManager's slot 124), and makes them when a control map is set:
+// inside sub_8246F918, so before the swap below, and once more when it has read saved settings. Without a save nothing
+// made them again, and the first session's menus showed the disc's A and B. They are made again after the swap.
+REX_EXTERN(__imp__sub_826BE070);
 REX_HOOK_RAW(sub_8246F918) {
   const uint32_t self = ctx.r3.u32;
   __imp__sub_8246F918(ctx, base);
@@ -154,6 +159,12 @@ REX_HOOK_RAW(sub_8246F918) {
   if (SwapOn()) {
     uint32_t players = 0;
     const uint32_t swapped = SwapMenuAB(base, self, &players);
+    if (swapped) {
+      const auto result = ctx.r3;
+      ctx.r3.u64 = self;
+      __imp__sub_826BE070(ctx, base);
+      ctx.r3 = result;
+    }
     g_base = base;
     g_manager.store(self, std::memory_order_release);
     // A warning, so that the console's release log (warnings only) shows it.
